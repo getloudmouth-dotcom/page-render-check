@@ -1,0 +1,13 @@
+{
+  "name": "page-render-check",
+  "private": true,
+  "type": "module",
+  "description": "Loads pages in headless WebKit and reports to healthchecks.io whether they rendered.",
+  "scripts": {
+    "test": "node --test",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.64.0"
+  }
+}
