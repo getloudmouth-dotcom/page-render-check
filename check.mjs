@@ -61,8 +61,9 @@ export async function report({ fetch, apiKey, name, ok, reason }) {
     const created = await fetch(HC_API, {
       method: 'POST',
       headers,
-      // timeout 900 s matches the */15 schedule; grace 1800 s absorbs GitHub's late cron starts.
-      body: JSON.stringify({ name, desc: 'page render check (WebKit)', timeout: 900, grace: 1800, channels: '*' }),
+      // timeout 900 s: sane-platform's uptime Worker starts this run every 15 min (A1196). grace 1200 s covers a
+      // run's own install and check time. GitHub's schedule, late by hours, no longer starts it.
+      body: JSON.stringify({ name, desc: 'page render check (WebKit)', timeout: 900, grace: 1200, channels: '*' }),
     });
     if (created.status !== 201 && created.status !== 200) {
       throw new Error(`healthchecks.io refused to create a check: HTTP ${created.status}`);

@@ -1,6 +1,7 @@
 # page-render-check
 
-Every 15 minutes, loads each target page in headless **WebKit** (Safari's engine) with an iPhone profile
+Every 15 minutes (started by sane-platform's uptime Worker, `workers/uptime`, A1196; GitHub's own schedule
+ran hours late and is gone), loads each target page in headless **WebKit** (Safari's engine) with an iPhone profile
 and reports to [healthchecks.io](https://healthchecks.io) whether it rendered. It catches what an HTTP
 probe cannot: a client-side JavaScript crash that leaves a page blank, or on an error screen, after the
 server answered 200.
