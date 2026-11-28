@@ -1,8 +1,9 @@
 name: render-check
 
 on:
-  schedule:
-    - cron: '*/15 * * * *'
+  # No schedule: GitHub's started this hours late (2026-11-26/27, ~every 9 h), so each render check went DOWN with
+  # the pages fine. sane-platform's uptime Worker dispatches mode=check every 15 min instead (A1196, PR #946), and
+  # its own render-dispatch check pages if it ever cannot start a run.
   workflow_dispatch:
     inputs:
       mode:

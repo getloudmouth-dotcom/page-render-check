@@ -98,6 +98,14 @@ test('report creates a missing check with every integration assigned, then pings
   assert.equal(calls[2].body, 'blank page');
 });
 
+test('a new check allows 20 minutes before it alerts: the sane-platform uptime Worker starts this every 15 (A1196)', async () => {
+  const { fetch, calls } = hc();
+  await report({ fetch, apiKey: 'k', name: 'render-a', ok: true, reason: '' });
+  const created = JSON.parse(calls[1].body);
+  assert.equal(created.timeout, 900);
+  assert.equal(created.grace, 1200); // was 1800 while GitHub's late schedule started it
+});
+
 test('report reuses an existing check without rewriting its settings', async () => {
   const { fetch, calls } = hc({ existing: [{ name: 'render-a', ping_url: 'https://hc-ping.com/1' }] });
   await report({ fetch, apiKey: 'k', name: 'render-a', ok: true, reason: null });
